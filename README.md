@@ -1,3 +1,9 @@
+<div align="right">
+  <img src="https://img.shields.io/badge/Date-2026--03--10-blue?style=for-the-badge" alt="Date" />
+  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status" />
+  <img src="https://img.shields.io/badge/Tier-Master-gold?style=for-the-badge" alt="Tier" />
+</div>
+
 # Thirsty-lang Security Toolkit 💧🔒
 
 Production-ready security utilities demonstrating defensive programming with Thirsty-lang's built-in security features.
