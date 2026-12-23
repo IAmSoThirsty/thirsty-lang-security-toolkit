@@ -1,0 +1,491 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "Input validation",
+    "contract": "Bounded canonical input and actual runtime rejection before mutation.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.BOUNDS-REDACTION",
+        "expected": "Oversized, invalid, and duplicate-key inputs make no database changes; signals omit secrets and request bodies.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "Encrypted storage",
+    "contract": "Explicit authority, standard Fernet, confined input files, exclusive outputs, and refusal on runtime denial.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.VAULT-ROUNDTRIP",
+        "expected": "The established backend restores bytes exactly and refuses invalid ciphertext or existing destination writes.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GUARD.VAULT-CONFINEMENT",
+        "expected": "Path escape, linked file, and insecure credential permission checks refuse without output.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GUARD.GUEST-REFUSAL",
+        "expected": "TARL denial of guest output prevents host execution despite an explicit approval flag.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "Defensive signals",
+    "contract": "Computed event counts and fixed-code reports about the owned fixture, with no raw data.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.RATE-SIGNALS",
+        "expected": "The loopback fixture blocks authentication after the configured budget and reports a deterministic defensive signal.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GUARD.BOUNDS-REDACTION",
+        "expected": "Oversized, invalid, and duplicate-key inputs make no database changes; signals omit secrets and request bodies.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "Output encoding",
+    "contract": "Appropriate escaping for HTML text plus safe JSON script data serialization.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.ENCODING-SQL",
+        "expected": "The saved fixture text is exact in SQLite and safely encoded in both HTML and JSON data contexts.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "Parameterized database access",
+    "contract": "Bound values keep text literal, with durable audit and atomic failure behavior.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.ENCODING-SQL",
+        "expected": "The saved fixture text is exact in SQLite and safely encoded in both HTML and JSON data contexts.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GUARD.AUDIT-ROLLBACK",
+        "expected": "A real audit insertion failure rolls back the tentative note update.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "CSRF and sessions",
+    "contract": "Expiry, cookie lifecycle and exact origin plus CSRF validation gate protected writes.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.CSRF",
+        "expected": "Only a live session, matching token, and allowed origin can write the note and audit record.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GUARD.COOKIE-LIFECYCLE",
+        "expected": "Cookie flags, rotation, logout, and expiration are exercised without exposing credentials.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "bcrypt credentials",
+    "contract": "Established bcrypt with explicit UTF-8 byte bounds and verification of owned fixture credentials.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.BCRYPT",
+        "expected": "The real fixture verifies bcrypt matches and mismatches; no truncated or plaintext credential is stored.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "Rate limiting",
+    "contract": "Loopback login work is denied beyond a bounded in-process budget.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.RATE-SIGNALS",
+        "expected": "The loopback fixture blocks authentication after the configured budget and reports a deterministic defensive signal.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-SECURITYTOOLKIT-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-security-toolkit",
+    "owner": "Thirsty",
+    "title": "Legacy general-purpose pattern detector",
+    "contract": "General content-pattern classification described by the prior README is not implemented here; only the verified owned-fixture behavioral signals are supplied. This requirement is open, not retired.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bd58bc4882f2ba1034225794fba06d972c4b73b1",
+        "locator": "README.md#threat-detector"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GUARD.GENERAL-DETECTOR",
+        "expected": "A documented defensive classifier on approved synthetic inputs reports bounded, redacted, explainable findings.",
+        "mode": "synthetic-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

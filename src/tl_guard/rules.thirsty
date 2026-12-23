@@ -1,0 +1,41 @@
+module guard_rules: governed
+import "thirst::json" as json
+import "thirst::collections" as collections
+
+glass permit(op) { return {"action":op,"reason":"approved"} }
+glass refuse(reason) { return {"action":"deny","reason":reason} }
+
+glass gate(req) {
+    thirsty (req.kind == "vault") {
+        thirsty (not req.approved) { return refuse("approval_required") }
+        thirsty (req.op == "keygen" or req.op == "seal" or req.op == "open") { return permit(req.op) }
+        return refuse("unsupported_operation")
+    }
+    thirsty (req.kind == "login") {
+        thirsty (not req.origin_ok) { return refuse("origin_required") }
+        thirsty (req.attempts >= req.budget) { return refuse("rate_limited") }
+        thirsty (not req.valid_password_shape) { return refuse("invalid_input") }
+        return permit("verify_password")
+    }
+    thirsty (req.kind == "read") {
+        thirsty (req.session_ok) { return permit("read_note") }
+        return refuse("session_required")
+    }
+    thirsty (req.kind == "note" or req.kind == "logout") {
+        thirsty (not req.origin_ok) { return refuse("origin_required") }
+        thirsty (not req.session_ok) { return refuse("session_required") }
+        thirsty (not req.csrf_ok) { return refuse("csrf_required") }
+        thirsty (req.kind == "logout") { return permit("logout") }
+        drink input = req.body
+        thirsty (collections.kind(input) != "dict") { return refuse("invalid_input") }
+        thirsty (length(collections.keys(input)) != 1 or not collections.has(input,"text")) { return refuse("invalid_input") }
+        thirsty (collections.kind(input.text) != "string" or not req.printable) { return refuse("invalid_input") }
+        thirsty (length(input.text) < 1 or length(input.text) > 240) { return refuse("invalid_input") }
+        return permit("write_note")
+    }
+    return refuse("unsupported_operation")
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(gate(json.parse(wire)))

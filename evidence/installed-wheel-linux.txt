@@ -1,0 +1,40 @@
+Run profile: linux-clean-install
+Host: Linux x86_64 / Python 3.12.16 / SQLite 3.55.0
+Library versions: bcrypt 5.1.0 and cryptography 51.0.1
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+Candidate wheel installed in a fresh virtual environment: fda82c60b68f38db848f97698edaabb351aa35ba4caa455cd114597bf0651b36
+Installed entry point --help and pip check: PASS
+Selected C1 below is the separate reference-wheel replay.
+
+Candidate outcomes:
+Thirsty-Lang 0.9.25
+PASS PROD.GUARD.BCRYPT
+PASS PROD.GUARD.CSRF
+PASS PROD.GUARD.COOKIE-LIFECYCLE
+PASS PROD.GUARD.ENCODING-SQL
+PASS PROD.GUARD.BOUNDS-REDACTION
+PASS PROD.GUARD.RATE-SIGNALS
+PASS PROD.GUARD.AUDIT-ROLLBACK
+PASS PROD.GUARD.VAULT-ROUNDTRIP
+PASS PROD.GUARD.VAULT-CONFINEMENT
+PASS PROD.GUARD.GUEST-REFUSAL
+10/10 passed
+
+Selected frozen TL0925-C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed file SHA-256:
+  3a405c0047fa3a079a018bfde6e272470894df3911a7759c3f8cae4145b73cc7  src/tl_guard/cli.py
+  affa1aadf33470d62a7e5a8166dfd294cb5feff24a0da17a6329a46071d79a91  src/tl_guard/toolkit.py
+  74005b105d9f2a4ff182c104b21bec67e702473066cac100507315b10c5e4a21  src/tl_guard/rules.thirsty
+  a43fa931bb6a7550fb78d0e5b5f77ecc95f65dce66efec91c63596a317ed80ad  src/tl_guard/rules.tarl
+  c1abdf1abc0b43ae46190f3ae150d287a5514cd4d10f68a7ea11f583699f866a  fixtures/note.json
+  0263f9155941f753782084fe2bf385a3ad274053a478e370a48a868261c66333  tests/verify.py
+  a33376f686b7e84650b2bdaa36783bb7f1e0106f2995687aa500df026091d757  pyproject.toml
+Scope: Linux owned synthetic fixtures, no production credentials, attacks, or external targets.
